@@ -343,6 +343,53 @@ input[type="range"]::-moz-range-track {
   color: var(--down);
 }
 
+/* Live data status + key input */
+.text-input {
+  width: 100%;
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  padding: 9px 11px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-family: var(--mono);
+}
+.text-input::placeholder { color: var(--text-muted); }
+
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 8px 10px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+  border-radius: 5px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-muted);
+}
+.live-dot.live { background: var(--up); box-shadow: 0 0 6px 1px rgba(12, 163, 12, 0.7); }
+.live-dot.error { background: var(--down); }
+.live-dot.loading { background: var(--accent-amber); animation: pulse 1.2s ease-in-out infinite; }
+
+.live-price-badge {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 6px;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+.live-price-badge.live { color: var(--up); border: 1px solid var(--up); }
+.live-price-badge.sim { color: var(--text-muted); border: 1px solid var(--border-soft); }
+
 .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .preset-btn {
   font-size: 10px;

@@ -76,11 +76,11 @@ const MonteCarloModule = (() => {
     const bestCase = Math.max(...terminal);
     const probLoss = terminal.filter((v) => v < PORTFOLIO_VALUE).length / terminal.length;
 
-    document.getElementById('mc-mean').textContent = fmtUSD(meanTerm);
-    document.getElementById('mc-p5').textContent = fmtUSD(p5);
-    document.getElementById('mc-p95').textContent = fmtUSD(p95);
-    document.getElementById('mc-worst').textContent = fmtUSD(worstCase);
-    document.getElementById('mc-best').textContent = fmtUSD(bestCase);
+    document.getElementById('mc-mean').textContent = fmtINR(meanTerm);
+    document.getElementById('mc-p5').textContent = fmtINR(p5);
+    document.getElementById('mc-p95').textContent = fmtINR(p95);
+    document.getElementById('mc-worst').textContent = fmtINR(worstCase);
+    document.getElementById('mc-best').textContent = fmtINR(bestCase);
     document.getElementById('mc-probloss').textContent = fmtPct(probLoss, 1);
     document.getElementById('mc-count').textContent = numPaths.toLocaleString('en-US');
 
@@ -175,7 +175,7 @@ const MonteCarloModule = (() => {
             filter: (item) => !!item.dataset.label,
             callbacks: {
               title: (items) => `Day ${items[0].label}`,
-              label: (item) => `${item.dataset.label}: ${fmtUSD(item.raw)}`,
+              label: (item) => `${item.dataset.label}: ${fmtINR(item.raw)}`,
             },
           },
         },
@@ -186,7 +186,7 @@ const MonteCarloModule = (() => {
             title: { display: true, text: 'Trading days forward', color: '#6b7a8f', font: { size: 11 } },
           },
           y: {
-            ticks: { color: '#6b7a8f', font: { size: 10 }, callback: (v) => '$' + fmtCompactUSD(v) },
+            ticks: { color: '#6b7a8f', font: { size: 10 }, callback: (v) => '₹' + fmtCompactINR(v) },
             grid: { color: 'rgba(255,255,255,0.06)' },
             title: { display: true, text: 'Portfolio value', color: '#6b7a8f', font: { size: 11 } },
           },
@@ -205,7 +205,7 @@ const MonteCarloModule = (() => {
       if (idx < 0) idx = 0;
       counts[idx]++;
     });
-    const histLabels = counts.map((_, i) => '$' + fmtCompactUSD(min + width * (i + 0.5)));
+    const histLabels = counts.map((_, i) => '₹' + fmtCompactINR(min + width * (i + 0.5)));
 
     const hctx = document.getElementById('mcHistChart').getContext('2d');
     if (histChart) histChart.destroy();

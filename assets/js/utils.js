@@ -99,15 +99,20 @@ function normInv(p) {
   }
 }
 
-const fmtUSD = (v, decimals = 0) =>
-  '$' + v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+// 'en-IN' locale groups digits in the Indian lakh/crore pattern (1,00,00,000)
+// rather than the Western thousands pattern — that's the only difference
+// from the old USD formatter.
+const fmtINR = (v, decimals = 0) =>
+  '₹' + v.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
 const fmtPct = (v, decimals = 2) => (v * 100).toFixed(decimals) + '%';
 
-const fmtCompactUSD = (v) => {
+// Lakh (1e5) / crore (1e7) compact suffixes, the Indian-finance equivalent
+// of the K/M/B convention.
+const fmtCompactINR = (v) => {
   const abs = Math.abs(v);
-  if (abs >= 1e9) return (v / 1e9).toFixed(2) + 'B';
-  if (abs >= 1e6) return (v / 1e6).toFixed(2) + 'M';
+  if (abs >= 1e7) return (v / 1e7).toFixed(2) + 'Cr';
+  if (abs >= 1e5) return (v / 1e5).toFixed(2) + 'L';
   if (abs >= 1e3) return (v / 1e3).toFixed(1) + 'K';
   return v.toFixed(0);
 };

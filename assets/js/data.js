@@ -4,27 +4,36 @@
  * history" is stable across reloads but not hand-authored day by day.
  * ------------------------------------------------------------------- */
 
-const PORTFOLIO_VALUE = 10_000_000;
+const PORTFOLIO_VALUE = 10_000_000; // ₹1,00,00,000 (₹1 crore)
 const HIST_DAYS = 504; // ~2 trading years
 const TRADING_DAYS_YEAR = 252;
 
+// Six well-known NSE (Nifty 50) large-caps across four sectors. Weights are
+// illustrative (roughly cap-weighted), not investment advice. `liveSymbol`
+// is the Twelve Data exchange-qualified symbol used for optional live quotes;
+// `refPrice` is an illustrative simulated reference price shown when live
+// data isn't enabled.
 const ASSETS = [
-  { key: 'us_eq',    name: 'US Equities',    ticker: 'DOM-EQ', weight: 0.38, muDaily: 0.00045, volDaily: 0.0112 },
-  { key: 'intl_eq',  name: 'Intl Equities',  ticker: 'INTL-EQ', weight: 0.14, muDaily: 0.00032, volDaily: 0.0128 },
-  { key: 'bonds',    name: 'Aggregate Bonds', ticker: 'AGG-FI', weight: 0.24, muDaily: 0.00012, volDaily: 0.0031 },
-  { key: 'credit',   name: 'Corp Credit',    ticker: 'CORP-CR', weight: 0.08, muDaily: 0.00018, volDaily: 0.0052 },
-  { key: 'commod',   name: 'Commodities',    ticker: 'GOLD-CM', weight: 0.08, muDaily: 0.00020, volDaily: 0.0095 },
-  { key: 'crypto',   name: 'Digital Assets', ticker: 'CRYP-DA', weight: 0.08, muDaily: 0.00060, volDaily: 0.0360 },
+  { key: 'reliance',  name: 'Reliance Industries', ticker: 'RELIANCE',  liveSymbol: 'RELIANCE:NSE',  weight: 0.22, muDaily: 0.00050, volDaily: 0.0170, refPrice: 2950 },
+  { key: 'tcs',       name: 'Tata Consultancy Services', ticker: 'TCS', liveSymbol: 'TCS:NSE',       weight: 0.16, muDaily: 0.00040, volDaily: 0.0140, refPrice: 4150 },
+  { key: 'hdfcbank',  name: 'HDFC Bank',          ticker: 'HDFCBANK',   liveSymbol: 'HDFCBANK:NSE',  weight: 0.20, muDaily: 0.00045, volDaily: 0.0160, refPrice: 1680 },
+  { key: 'infy',      name: 'Infosys',            ticker: 'INFY',       liveSymbol: 'INFY:NSE',      weight: 0.13, muDaily: 0.00040, volDaily: 0.0150, refPrice: 1850 },
+  { key: 'icicibank', name: 'ICICI Bank',         ticker: 'ICICIBANK',  liveSymbol: 'ICICIBANK:NSE', weight: 0.15, muDaily: 0.00050, volDaily: 0.0180, refPrice: 1250 },
+  { key: 'itc',       name: 'ITC',                ticker: 'ITC',        liveSymbol: 'ITC:NSE',       weight: 0.14, muDaily: 0.00030, volDaily: 0.0120, refPrice: 465 },
 ];
 
-// Symmetric correlation matrix, ordered to match ASSETS above.
+// Symmetric correlation matrix, ordered to match ASSETS above. Built from a
+// rough sector structure: TCS/INFY (IT) and HDFCBANK/ICICIBANK (banking) each
+// cluster more tightly with their sector peer; RELIANCE (broad index-heavy
+// conglomerate) sits moderately correlated with everything; ITC (defensive
+// FMCG) sits looser than the rest. Illustrative, not fit to real data.
 const CORRELATION = [
-  [1.00, 0.72, -0.12, 0.35, 0.10, 0.22],
-  [0.72, 1.00, -0.08, 0.30, 0.14, 0.20],
-  [-0.12, -0.08, 1.00, 0.55, -0.05, -0.10],
-  [0.35, 0.30, 0.55, 1.00, 0.08, 0.05],
-  [0.10, 0.14, -0.05, 0.08, 1.00, 0.18],
-  [0.22, 0.20, -0.10, 0.05, 0.18, 1.00],
+  [1.00, 0.35, 0.40, 0.33, 0.38, 0.22],
+  [0.35, 1.00, 0.30, 0.75, 0.28, 0.18],
+  [0.40, 0.30, 1.00, 0.28, 0.70, 0.25],
+  [0.33, 0.75, 0.28, 1.00, 0.26, 0.16],
+  [0.38, 0.28, 0.70, 0.26, 1.00, 0.22],
+  [0.22, 0.18, 0.25, 0.16, 0.22, 1.00],
 ];
 
 const SEED = 20260804;
@@ -58,7 +67,7 @@ function generateHistoricalReturns(days = HIST_DAYS, seed = SEED) {
   return { assetReturns, portfolioReturns };
 }
 
-/** Builds a cumulative portfolio value series (in $) from daily returns. */
+/** Builds a cumulative portfolio value series (in ₹) from daily returns. */
 function portfolioValueSeries(portfolioReturns, startValue = PORTFOLIO_VALUE) {
   const series = new Array(portfolioReturns.length + 1);
   series[0] = startValue;

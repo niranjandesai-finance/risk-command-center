@@ -80,11 +80,11 @@ const VarModule = (() => {
     const param = computeParametricVar(confidence, horizonDays, portfolioValue);
     const es = expectedShortfall(confidence, horizonDays, portfolioValue);
 
-    document.getElementById('var-hist-dollar').textContent = fmtUSD(hist.dollar);
+    document.getElementById('var-hist-dollar').textContent = fmtINR(hist.dollar);
     document.getElementById('var-hist-pct').textContent = fmtPct(hist.pct);
-    document.getElementById('var-param-dollar').textContent = fmtUSD(param.dollar);
+    document.getElementById('var-param-dollar').textContent = fmtINR(param.dollar);
     document.getElementById('var-param-pct').textContent = fmtPct(param.pct);
-    document.getElementById('var-es-dollar').textContent = fmtUSD(es.dollar);
+    document.getElementById('var-es-dollar').textContent = fmtINR(es.dollar);
     document.getElementById('var-es-pct').textContent = fmtPct(es.pct);
 
     const { labels, counts } = buildHistogram(HISTORY.portfolioReturns, 42);

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Risk Command Center — Portfolio VaR &amp; Stress Terminal</title>
-<meta name="description" content="Interactive risk management dashboard: VaR calculator, Monte Carlo simulation, and stress-test scenarios for a sample multi-asset portfolio." />
+<meta name="description" content="Interactive risk management dashboard: VaR calculator, Monte Carlo simulation, and stress-test scenarios for a sample Nifty 50 (INR) equity portfolio." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2305070b'/%3E%3Cpath d='M20 70 L40 40 L55 55 L80 25' stroke='%2300f0ff' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/css/style.css" />
 </head>
@@ -82,9 +82,9 @@
           </div>
 
           <div class="control-group">
-            <div class="control-label"><span>Portfolio value</span><span class="value" id="var-pvalue-val">$10,000,000</span></div>
-            <input type="range" id="var-pvalue" min="1000000" max="50000000" step="500000" value="10000000" aria-label="Portfolio value in dollars" />
-            <div class="range-scale"><span>$1M</span><span>$50M</span></div>
+            <div class="control-label"><span>Portfolio value</span><span class="value" id="var-pvalue-val">₹1,00,00,000</span></div>
+            <input type="range" id="var-pvalue" min="5000000" max="500000000" step="2500000" value="10000000" aria-label="Portfolio value in Indian Rupees" />
+            <div class="range-scale"><span>₹50L</span><span>₹5Cr</span></div>
           </div>
         </div>
 
@@ -261,7 +261,26 @@
       <div>
         <div class="card">
           <h2 class="card-title">Sample portfolio</h2>
-          <p class="card-desc">A synthetic multi-asset book used to drive every calculation on this page. Historical returns are generated client-side from a fixed random seed (correlated GBM), so the "market data" is stable across reloads but is not real market history.</p>
+          <p class="card-desc">Six well-known NSE (Nifty 50) large-caps across four sectors. Historical returns driving every VaR / Monte Carlo / stress-test calculation on this page are generated client-side from a fixed random seed (correlated GBM) — stable across reloads, but not real market history.</p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Live market data <span style="color:var(--text-muted); font-weight:400; text-transform:none; letter-spacing:normal;">(optional)</span></h2>
+          <p class="card-desc">
+            Adds real, delayed last-traded prices next to each position via <a href="https://twelvedata.com/pricing" target="_blank" rel="noopener">Twelve Data's free tier</a> — free signup, no card, no billing anywhere in this flow. Purely informational: it never feeds the VaR / Monte Carlo / stress-test math above, which stays on the simulated history by design (blending a few live quotes into a synthetic-return model would look more "real" without actually being more correct).
+          </p>
+          <div id="live-status-line" class="live-status">
+            <span class="live-dot" id="live-status-dot"></span>
+            <span id="live-status-text">No API key set — showing simulated reference prices.</span>
+          </div>
+          <div class="control-group" style="margin-top:12px;">
+            <input type="text" id="live-api-key" class="text-input" placeholder="Paste your free Twelve Data API key" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="btn-group">
+            <button class="btn primary" id="live-save-btn">Save &amp; refresh</button>
+            <button class="btn" id="live-refresh-btn">Refresh now</button>
+            <button class="btn danger" id="live-clear-btn">Clear key</button>
+          </div>
+          <p class="legend-note">Key is stored only in this browser's local storage — sent only to Twelve Data over HTTPS, never anywhere else. One request fetches all 6 positions at once; results are cached and reused for 5 minutes, and refreshes only happen on page load or when you click "Refresh now" — never on a background timer — to stay far under the free tier's 800/day, 8/min limits.</p>
         </div>
         <div class="card">
           <h2 class="card-title">Trailing value (504 sessions)</h2>
@@ -273,7 +292,7 @@
           <h2 class="card-title">Positions</h2>
           <table class="data-table" id="portfolio-table">
             <thead>
-              <tr><th>Position</th><th>Ticker</th><th>Weight</th><th>Value</th><th>Ann. Return (μ)</th><th>Ann. Vol (σ)</th></tr>
+              <tr><th>Position</th><th>Ticker</th><th>Weight</th><th>Value</th><th>Ann. Return (μ)</th><th>Ann. Vol (σ)</th><th>Last Price</th><th>Chg %</th></tr>
             </thead>
             <tbody id="portfolio-tbody"></tbody>
           </table>
@@ -301,6 +320,7 @@
 <script src="assets/js/var.js"></script>
 <script src="assets/js/montecarlo.js"></script>
 <script src="assets/js/stress.js"></script>
+<script src="assets/js/livedata.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

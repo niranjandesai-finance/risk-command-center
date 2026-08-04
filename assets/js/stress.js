@@ -7,24 +7,27 @@
 const StressModule = (() => {
   let barChart = null;
 
-  // Per-asset sensitivity assumptions (illustrative, not calibrated to real duration/beta data).
+  // Per-stock sensitivity assumptions (illustrative, not calibrated to real
+  // beta/rate-sensitivity data). crashBeta scales exposure to a broad market
+  // crash; rateSensitivity is an approximate return impact per +100bps of
+  // rate shock — negative for higher-multiple IT names (valuation
+  // compression), mildly positive for banks (net interest margin), small
+  // for defensive FMCG.
   const SENSITIVITY = {
-    us_eq:   { crashBeta: 1.00, duration: 0.3, creditWiden: 0.00 },
-    intl_eq: { crashBeta: 0.90, duration: 0.3, creditWiden: 0.00 },
-    bonds:   { crashBeta: -0.08, duration: 6.0, creditWiden: 0.00 },
-    credit:  { crashBeta: 0.20, duration: 4.5, creditWiden: 0.35 },
-    commod:  { crashBeta: 0.30, duration: 0.0, creditWiden: 0.00 },
-    crypto:  { crashBeta: 1.80, duration: 0.0, creditWiden: 0.00 },
+    reliance:  { crashBeta: 1.05, rateSensitivity: -0.02 },
+    tcs:       { crashBeta: 0.85, rateSensitivity: -0.04 },
+    hdfcbank:  { crashBeta: 1.10, rateSensitivity: 0.02 },
+    infy:      { crashBeta: 0.85, rateSensitivity: -0.04 },
+    icicibank: { crashBeta: 1.15, rateSensitivity: 0.02 },
+    itc:       { crashBeta: 0.65, rateSensitivity: -0.01 },
   };
 
   function computeShock({ crashPct, rateShockBps, volMultiplier }) {
-    const rateDecimal = rateShockBps / 10000;
     const perAsset = ASSETS.map((a) => {
       const s = SENSITIVITY[a.key];
       const crashComponent = crashPct * s.crashBeta;
-      const rateComponent = -s.duration * rateDecimal;
-      const creditComponent = s.creditWiden * Math.abs(crashPct) * -1;
-      const totalReturn = crashComponent + rateComponent + creditComponent;
+      const rateComponent = s.rateSensitivity * (rateShockBps / 100);
+      const totalReturn = crashComponent + rateComponent;
       const baseValue = PORTFOLIO_VALUE * a.weight;
       const stressedValue = baseValue * (1 + totalReturn);
       return { ...a, baseValue, stressedValue, totalReturn };
@@ -57,11 +60,11 @@ const StressModule = (() => {
     const result = computeShock(params);
 
     document.getElementById('stress-impact-dollar').textContent =
-      (result.impactDollar >= 0 ? '+' : '') + fmtUSD(result.impactDollar);
+      (result.impactDollar >= 0 ? '+' : '') + fmtINR(result.impactDollar);
     document.getElementById('stress-impact-pct').textContent =
       (result.impactPct >= 0 ? '+' : '') + fmtPct(result.impactPct);
-    document.getElementById('stress-new-value').textContent = fmtUSD(result.stressedTotal);
-    document.getElementById('stress-var').textContent = fmtUSD(result.stressedVarDollar);
+    document.getElementById('stress-new-value').textContent = fmtINR(result.stressedTotal);
+    document.getElementById('stress-var').textContent = fmtINR(result.stressedVarDollar);
 
     const sev = severityLabel(result.impactPct);
     const badge = document.getElementById('stress-severity');
@@ -116,7 +119,7 @@ const StressModule = (() => {
             titleColor: '#e6edf7',
             bodyColor: '#9fb0c3',
             callbacks: {
-              label: (item) => `${item.dataset.label}: ${fmtUSD(item.raw)}`,
+              label: (item) => `${item.dataset.label}: ${fmtINR(item.raw)}`,
             },
           },
         },
@@ -126,9 +129,9 @@ const StressModule = (() => {
             grid: { display: false },
           },
           y: {
-            ticks: { color: '#6b7a8f', font: { size: 10 }, callback: (v) => '$' + fmtCompactUSD(v) },
+            ticks: { color: '#6b7a8f', font: { size: 10 }, callback: (v) => '₹' + fmtCompactINR(v) },
             grid: { color: 'rgba(255,255,255,0.06)' },
-            title: { display: true, text: 'Asset-class value', color: '#6b7a8f', font: { size: 11 } },
+            title: { display: true, text: 'Position value', color: '#6b7a8f', font: { size: 11 } },
           },
         },
       },

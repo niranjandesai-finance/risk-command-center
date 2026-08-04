@@ -65,13 +65,13 @@
     const alpha = 0.05;
     const dailyVarPct = -percentile(HISTORY.portfolioReturns, alpha * 100);
 
-    document.getElementById('kpi-value').textContent = fmtUSD(PORTFOLIO_VALUE);
+    document.getElementById('kpi-value').textContent = fmtINR(PORTFOLIO_VALUE);
     const retEl = document.getElementById('kpi-1d-return');
     retEl.textContent = (lastReturn >= 0 ? '+' : '') + fmtPct(lastReturn);
     retEl.classList.add(lastReturn >= 0 ? 'up' : 'down');
 
     document.getElementById('kpi-vol').textContent = fmtPct(annVol, 1);
-    document.getElementById('kpi-var').textContent = fmtUSD(dailyVarPct * PORTFOLIO_VALUE);
+    document.getElementById('kpi-var').textContent = fmtINR(dailyVarPct * PORTFOLIO_VALUE);
     document.getElementById('kpi-sharpe').textContent = sharpe.toFixed(2);
     document.getElementById('kpi-positions').textContent = ASSETS.length;
   }
@@ -83,13 +83,22 @@
       const value = PORTFOLIO_VALUE * a.weight;
       const annMu = a.muDaily * TRADING_DAYS_YEAR;
       const annSigma = a.volDaily * Math.sqrt(TRADING_DAYS_YEAR);
+      const quote = LiveDataModule.getQuote(a.key);
+      const priceCell = quote
+        ? `${fmtINR(quote.price, 2)}<span class="live-price-badge live">LIVE</span>`
+        : `${fmtINR(a.refPrice, 2)}<span class="live-price-badge sim">SIM</span>`;
+      const changeCell = quote && quote.changePercent !== null
+        ? `<span style="color:${quote.changePercent >= 0 ? 'var(--up)' : 'var(--down)'}">${quote.changePercent >= 0 ? '+' : ''}${quote.changePercent.toFixed(2)}%</span>`
+        : '—';
       return `<tr>
         <td>${a.name}</td>
         <td>${a.ticker}</td>
         <td>${fmtPct(a.weight, 1)}</td>
-        <td>${fmtUSD(value)}</td>
+        <td>${fmtINR(value)}</td>
         <td style="color:${annMu >= 0 ? 'var(--up)' : 'var(--down)'}">${fmtPct(annMu, 1)}</td>
         <td>${fmtPct(annSigma, 1)}</td>
+        <td>${priceCell}</td>
+        <td>${changeCell}</td>
       </tr>`;
     }).join('');
 
@@ -105,6 +114,42 @@
     }).join('') + '</tbody>';
     corrTable.innerHTML = header + body;
   }
+
+  /* ---------------- Live data settings ---------------- */
+  const liveApiKeyInput = document.getElementById('live-api-key');
+  const liveSaveBtn = document.getElementById('live-save-btn');
+  const liveRefreshBtn = document.getElementById('live-refresh-btn');
+  const liveClearBtn = document.getElementById('live-clear-btn');
+  const liveStatusDot = document.getElementById('live-status-dot');
+  const liveStatusText = document.getElementById('live-status-text');
+
+  function renderLiveStatus() {
+    const s = LiveDataModule.getStatus();
+    liveStatusDot.className = 'live-dot' + (s.state !== 'disabled' ? ` ${s.state}` : '');
+    liveStatusText.textContent = s.message;
+  }
+
+  async function refreshLiveData() {
+    liveRefreshBtn.disabled = true;
+    await LiveDataModule.refresh();
+    renderLiveStatus();
+    renderPortfolioTable();
+    liveRefreshBtn.disabled = false;
+  }
+
+  liveApiKeyInput.value = LiveDataModule.getApiKey();
+
+  liveSaveBtn.addEventListener('click', () => {
+    LiveDataModule.setApiKey(liveApiKeyInput.value);
+    refreshLiveData();
+  });
+  liveRefreshBtn.addEventListener('click', refreshLiveData);
+  liveClearBtn.addEventListener('click', () => {
+    LiveDataModule.clear();
+    liveApiKeyInput.value = '';
+    renderLiveStatus();
+    renderPortfolioTable();
+  });
 
   /* ---------------- Portfolio history chart ---------------- */
   function renderHistoryChart() {
@@ -138,7 +183,7 @@
             titleColor: '#e6edf7',
             bodyColor: '#9fb0c3',
             callbacks: {
-              label: (item) => fmtUSD(item.raw),
+              label: (item) => fmtINR(item.raw),
             },
           },
         },
@@ -148,7 +193,7 @@
             grid: { display: false },
           },
           y: {
-            ticks: { color: '#6b7a8f', font: { size: 10 }, callback: (v) => '$' + fmtCompactUSD(v) },
+            ticks: { color: '#6b7a8f', font: { size: 10 }, callback: (v) => '₹' + fmtCompactINR(v) },
             grid: { color: 'rgba(255,255,255,0.06)' },
           },
         },
@@ -167,7 +212,7 @@
     const portfolioValue = parseInt(varPvalue.value, 10);
     document.getElementById('var-confidence-val').textContent = parseFloat(varConfidence.value).toFixed(1) + '%';
     document.getElementById('var-horizon-val').textContent = horizon + (horizon === 1 ? ' day' : ' days');
-    document.getElementById('var-pvalue-val').textContent = fmtUSD(portfolioValue);
+    document.getElementById('var-pvalue-val').textContent = fmtINR(portfolioValue);
     VarModule.render(confidence, horizon, portfolioValue);
   }
 
@@ -265,5 +310,9 @@
   renderPortfolioTable();
   renderHistoryChart();
   runVar();
+  // refresh() no-ops (no network call) when no key is set, but still sets
+  // the right status message — always call it so the status line is never
+  // left blank on first load.
+  refreshLiveData();
   // Monte Carlo + Stress render lazily on first tab visit to keep initial load light.
 })();
