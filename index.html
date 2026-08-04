@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Risk Command Center — Portfolio VaR &amp; Stress Terminal</title>
+<meta name="description" content="Interactive risk management dashboard: VaR calculator, Monte Carlo simulation, and stress-test scenarios for a sample multi-asset portfolio." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2305070b'/%3E%3Cpath d='M20 70 L40 40 L55 55 L80 25' stroke='%2300f0ff' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <h1>Risk Command Center</h1>
+      <div class="sub">Portfolio VaR &amp; Stress-Test Terminal — Sample Data</div>
+    </div>
+  </div>
+  <div class="market-clock">
+    <span class="live-badge">SIMULATED</span>
+    <span id="clock">--:--:--</span>
+  </div>
+</header>
+
+<section class="kpi-strip" aria-label="Portfolio summary">
+  <div class="kpi-tile">
+    <div class="kpi-label">Portfolio Value</div>
+    <div class="kpi-value" id="kpi-value">—</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-label">1D Return (last obs.)</div>
+    <div class="kpi-value" id="kpi-1d-return">—</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-label">Ann. Volatility</div>
+    <div class="kpi-value" id="kpi-vol">—</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-label">95% Daily VaR (Hist.)</div>
+    <div class="kpi-value" id="kpi-var">—</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-label">Sharpe (ann., rf=0)</div>
+    <div class="kpi-value" id="kpi-sharpe">—</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-label">Positions</div>
+    <div class="kpi-value" id="kpi-positions">—</div>
+  </div>
+</section>
+
+<nav class="tab-nav" role="tablist" aria-label="Dashboard sections">
+  <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-var" id="tab-var" data-tab="var">01 · VaR Calculator</button>
+  <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-mc" id="tab-mc" data-tab="mc">02 · Monte Carlo</button>
+  <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-stress" id="tab-stress" data-tab="stress">03 · Stress Test</button>
+  <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-portfolio" id="tab-portfolio" data-tab="portfolio">04 · Portfolio</button>
+</nav>
+
+<main id="main-content">
+
+  <!-- ============ VaR CALCULATOR ============ -->
+  <section class="tab-panel active" id="panel-var" role="tabpanel" aria-labelledby="tab-var">
+    <div class="panel-grid">
+      <div>
+        <div class="card">
+          <h2 class="card-title">Parameters</h2>
+          <p class="card-desc">Value-at-Risk computed two ways from ~2 years (504 sessions) of simulated daily returns on the sample portfolio.</p>
+
+          <div class="control-group">
+            <div class="control-label"><span>Confidence level</span><span class="value" id="var-confidence-val">95%</span></div>
+            <input type="range" id="var-confidence" min="90" max="99.5" step="0.5" value="95" aria-label="Confidence level" />
+            <div class="range-scale"><span>90%</span><span>99.5%</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Time horizon</span><span class="value" id="var-horizon-val">1 day</span></div>
+            <input type="range" id="var-horizon" min="1" max="60" step="1" value="1" aria-label="Time horizon in trading days" />
+            <div class="range-scale"><span>1d</span><span>60d</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Portfolio value</span><span class="value" id="var-pvalue-val">$10,000,000</span></div>
+            <input type="range" id="var-pvalue" min="1000000" max="50000000" step="500000" value="10000000" aria-label="Portfolio value in dollars" />
+            <div class="range-scale"><span>$1M</span><span>$50M</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Method notes</h2>
+          <p class="card-desc" style="margin-bottom:0;">
+            <span class="method-tag hist"></span><strong>Historical simulation</strong> — empirical percentile of realized daily portfolio returns, scaled by √horizon.<br/><br/>
+            <span class="method-tag param"></span><strong>Parametric (variance-covariance)</strong> — assumes normally distributed returns; uses sample mean/σ and the inverse normal CDF.<br/><br/>
+            <strong style="color:var(--accent-magenta)">Expected Shortfall</strong> (CVaR) — mean loss in the tail beyond the VaR cutoff; more sensitive to extreme moves than VaR alone.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="stat-row">
+          <div class="stat-box method-hist">
+            <div class="stat-label">Historical VaR</div>
+            <div class="stat-value" id="var-hist-dollar">—</div>
+            <div class="stat-sub" id="var-hist-pct">—</div>
+          </div>
+          <div class="stat-box method-param">
+            <div class="stat-label">Parametric VaR</div>
+            <div class="stat-value" id="var-param-dollar">—</div>
+            <div class="stat-sub" id="var-param-pct">—</div>
+          </div>
+          <div class="stat-box method-es">
+            <div class="stat-label">Expected Shortfall (95/hist.)</div>
+            <div class="stat-value" id="var-es-dollar">—</div>
+            <div class="stat-sub" id="var-es-pct">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Return distribution &amp; VaR cutoffs</h2>
+          <div class="chart-wrap tall"><canvas id="varChart" role="img" aria-label="Histogram of daily portfolio returns with historical and parametric VaR threshold markers"></canvas></div>
+          <p class="legend-note">Histogram shows the full daily-return sample (504 sessions). Marker lines show where each method's daily-equivalent VaR cutoff falls on that distribution.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MONTE CARLO ============ -->
+  <section class="tab-panel" id="panel-mc" role="tabpanel" aria-labelledby="tab-mc" hidden>
+    <div class="panel-grid">
+      <div>
+        <div class="card">
+          <h2 class="card-title">Simulation setup</h2>
+          <p class="card-desc">Forward paths use correlated Geometric Brownian Motion across all six positions, sharing the same correlation matrix as the historical data.</p>
+
+          <div class="control-group">
+            <div class="control-label"><span>Number of paths</span><span class="value" id="mc-paths-val">1,000</span></div>
+            <input type="range" id="mc-paths" min="200" max="3000" step="100" value="1000" aria-label="Number of simulated paths" />
+            <div class="range-scale"><span>200</span><span>3,000</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Horizon (trading days)</span><span class="value" id="mc-horizon-val">126</span></div>
+            <input type="range" id="mc-horizon" min="21" max="252" step="21" value="126" aria-label="Simulation horizon in trading days" />
+            <div class="range-scale"><span>21d</span><span>252d</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Volatility multiplier</span><span class="value" id="mc-vol-val">1.0×</span></div>
+            <input type="range" id="mc-vol" min="0.5" max="3" step="0.1" value="1" aria-label="Volatility multiplier applied to simulation" />
+            <div class="range-scale"><span>0.5×</span><span>3.0×</span></div>
+          </div>
+
+          <div class="control-group">
+            <button class="btn primary" id="mc-run" style="width:100%;">Re-run simulation</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Outcome summary</h2>
+          <table class="data-table">
+            <tbody>
+              <tr><th>Mean terminal value</th><td id="mc-mean">—</td></tr>
+              <tr><th>5th percentile</th><td id="mc-p5">—</td></tr>
+              <tr><th>95th percentile</th><td id="mc-p95">—</td></tr>
+              <tr><th>Worst path</th><td id="mc-worst">—</td></tr>
+              <tr><th>Best path</th><td id="mc-best">—</td></tr>
+              <tr><th>P(loss)</th><td id="mc-probloss">—</td></tr>
+              <tr><th>Paths simulated</th><td id="mc-count">—</td></tr>
+              <tr><th>Compute time</th><td id="mc-runtime">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2 class="card-title">Simulated portfolio paths</h2>
+          <div class="chart-wrap tall"><canvas id="mcPathChart" role="img" aria-label="Line chart of simulated portfolio value paths with 5th, median, and 95th percentile bands"></canvas></div>
+          <p class="legend-note">Faint lines are individual simulated paths (rendered at reduced resolution for performance). Bold lines mark the 5th / median / 95th percentile of all simulated outcomes at each time step.</p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Terminal value distribution</h2>
+          <div class="chart-wrap short"><canvas id="mcHistChart" role="img" aria-label="Histogram of simulated ending portfolio values"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STRESS TEST ============ -->
+  <section class="tab-panel" id="panel-stress" role="tabpanel" aria-labelledby="tab-stress" hidden>
+    <div class="panel-grid">
+      <div>
+        <div class="card">
+          <h2 class="card-title">Scenario sliders</h2>
+          <p class="card-desc">Instantaneous shock applied to today's portfolio using illustrative per-asset sensitivities (equity beta, rate duration, credit-spread widening).</p>
+
+          <div class="control-group">
+            <div class="control-label"><span>Market crash (equities)</span><span class="value" id="stress-crash-val">−20%</span></div>
+            <input type="range" id="stress-crash" min="-60" max="0" step="1" value="-20" aria-label="Market crash shock percentage" />
+            <div class="range-scale"><span>−60%</span><span>0%</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Interest rate shock</span><span class="value" id="stress-rate-val">+100 bps</span></div>
+            <input type="range" id="stress-rate" min="-300" max="300" step="10" value="100" aria-label="Interest rate shock in basis points" />
+            <div class="range-scale"><span>−300bps</span><span>+300bps</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Volatility spike</span><span class="value" id="stress-vol-val">1.5×</span></div>
+            <input type="range" id="stress-vol" min="1" max="5" step="0.1" value="1.5" aria-label="Volatility spike multiplier" />
+            <div class="range-scale"><span>1.0×</span><span>5.0×</span></div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" style="margin-bottom:6px;"><span>Preset scenarios</span></label>
+            <div class="preset-row">
+              <button class="preset-btn" data-preset="gfc">2008-style GFC</button>
+              <button class="preset-btn" data-preset="rate">Rate shock</button>
+              <button class="preset-btn" data-preset="vol">Vol spike</button>
+              <button class="preset-btn" data-preset="reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-label">Portfolio impact</div>
+            <div class="stat-value" id="stress-impact-dollar">—</div>
+            <div class="stat-sub" id="stress-impact-pct">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Stressed portfolio value</div>
+            <div class="stat-value" id="stress-new-value">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Post-shock 95% VaR</div>
+            <div class="stat-value" id="stress-var">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Severity</div>
+            <div class="stat-value"><span class="severity-badge" id="stress-severity">—</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Baseline vs. stressed value by position</h2>
+          <div class="chart-wrap tall"><canvas id="stressChart" role="img" aria-label="Bar chart comparing baseline and stressed value for each portfolio position"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PORTFOLIO ============ -->
+  <section class="tab-panel" id="panel-portfolio" role="tabpanel" aria-labelledby="tab-portfolio" hidden>
+    <div class="panel-grid">
+      <div>
+        <div class="card">
+          <h2 class="card-title">Sample portfolio</h2>
+          <p class="card-desc">A synthetic multi-asset book used to drive every calculation on this page. Historical returns are generated client-side from a fixed random seed (correlated GBM), so the "market data" is stable across reloads but is not real market history.</p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Trailing value (504 sessions)</h2>
+          <div class="chart-wrap short"><canvas id="historyChart" role="img" aria-label="Line chart of simulated portfolio value over the trailing two years"></canvas></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h2 class="card-title">Positions</h2>
+          <table class="data-table" id="portfolio-table">
+            <thead>
+              <tr><th>Position</th><th>Ticker</th><th>Weight</th><th>Value</th><th>Ann. Return (μ)</th><th>Ann. Vol (σ)</th></tr>
+            </thead>
+            <tbody id="portfolio-tbody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Correlation matrix</h2>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="corr-table"></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer-note">
+  <strong>Risk Command Center</strong> — a client-side risk analytics demo. All portfolio data, historical returns, and simulation paths are synthetically generated in the browser (seeded PRNG); nothing here is real market data, and nothing here is investment advice.
+  Built with vanilla HTML/CSS/JS + <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a>. No backend, no data leaves your browser.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/var.js"></script>
+<script src="assets/js/montecarlo.js"></script>
+<script src="assets/js/stress.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
