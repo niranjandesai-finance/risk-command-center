@@ -7,7 +7,7 @@
   'use strict';
 
   Chart.defaults.font.family = '-apple-system, "Segoe UI", system-ui, sans-serif';
-  Chart.defaults.color = '#9fb0c3';
+  Chart.defaults.color = '#425557';
 
   /* ---------------- Tabs ---------------- */
   const tabButtons = document.querySelectorAll('.tab-btn');
@@ -161,8 +161,8 @@
         datasets: [{
           label: 'Portfolio value',
           data: PORTFOLIO_SERIES,
-          borderColor: '#00f0ff',
-          backgroundColor: 'rgba(0, 240, 255, 0.08)',
+          borderColor: '#225db4',
+          backgroundColor: 'rgba(34,93,180, 0.08)',
           borderWidth: 2,
           pointRadius: 0,
           fill: true,
@@ -177,11 +177,11 @@
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#0d1119',
+            backgroundColor: '#ffffff',
             borderColor: '#1f2937',
             borderWidth: 1,
-            titleColor: '#e6edf7',
-            bodyColor: '#9fb0c3',
+            titleColor: '#192e30',
+            bodyColor: '#425557',
             callbacks: {
               label: (item) => fmtINR(item.raw),
             },
@@ -189,12 +189,12 @@
         },
         scales: {
           x: {
-            ticks: { color: '#6b7a8f', maxTicksLimit: 8, font: { size: 10 } },
+            ticks: { color: '#556568', maxTicksLimit: 8, font: { size: 12 } },
             grid: { display: false },
           },
           y: {
-            ticks: { color: '#6b7a8f', font: { size: 10 }, callback: (v) => '₹' + fmtCompactINR(v) },
-            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { color: '#556568', font: { size: 12 }, callback: (v) => '₹' + fmtCompactINR(v) },
+            grid: { color: 'rgba(39,64,59,0.06)' },
           },
         },
       },
@@ -298,7 +298,7 @@
   function styleRangeFill(input) {
     const min = parseFloat(input.min), max = parseFloat(input.max), val = parseFloat(input.value);
     const pct = ((val - min) / (max - min)) * 100;
-    input.style.background = `linear-gradient(90deg, var(--accent-cyan) ${pct}%, rgba(255,255,255,0.08) ${pct}%)`;
+    input.style.background = `linear-gradient(90deg, var(--accent-cyan) ${pct}%, rgba(39,64,59,0.08) ${pct}%)`;
   }
   document.querySelectorAll('input[type="range"]').forEach((input) => {
     styleRangeFill(input);

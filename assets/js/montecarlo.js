@@ -127,7 +127,7 @@ const MonteCarloModule = (() => {
       {
         label: 'Median path',
         data: bandMid,
-        borderColor: '#3987e5',
+        borderColor: '#225db4',
         borderWidth: 2.5,
         pointRadius: 0,
         fill: false,
@@ -161,17 +161,17 @@ const MonteCarloModule = (() => {
           legend: {
             display: true,
             labels: {
-              color: '#9fb0c3',
-              font: { size: 11 },
+              color: '#425557',
+              font: { size: 12 },
               filter: (item) => ['5th percentile', 'Median path', '95th percentile'].includes(item.text),
             },
           },
           tooltip: {
-            backgroundColor: '#0d1119',
+            backgroundColor: '#ffffff',
             borderColor: '#1f2937',
             borderWidth: 1,
-            titleColor: '#e6edf7',
-            bodyColor: '#9fb0c3',
+            titleColor: '#192e30',
+            bodyColor: '#425557',
             filter: (item) => !!item.dataset.label,
             callbacks: {
               title: (items) => `Day ${items[0].label}`,
@@ -181,14 +181,14 @@ const MonteCarloModule = (() => {
         },
         scales: {
           x: {
-            ticks: { color: '#6b7a8f', maxTicksLimit: 10, font: { size: 10 } },
-            grid: { color: 'rgba(255,255,255,0.04)' },
-            title: { display: true, text: 'Trading days forward', color: '#6b7a8f', font: { size: 11 } },
+            ticks: { color: '#556568', maxTicksLimit: 10, font: { size: 12 } },
+            grid: { color: 'rgba(39,64,59,0.04)' },
+            title: { display: true, text: 'Trading days forward', color: '#556568', font: { size: 12 } },
           },
           y: {
-            ticks: { color: '#6b7a8f', font: { size: 10 }, callback: (v) => '₹' + fmtCompactINR(v) },
-            grid: { color: 'rgba(255,255,255,0.06)' },
-            title: { display: true, text: 'Portfolio value', color: '#6b7a8f', font: { size: 11 } },
+            ticks: { color: '#556568', font: { size: 12 }, callback: (v) => '₹' + fmtCompactINR(v) },
+            grid: { color: 'rgba(39,64,59,0.06)' },
+            title: { display: true, text: 'Portfolio value', color: '#556568', font: { size: 12 } },
           },
         },
       },
@@ -221,7 +221,7 @@ const MonteCarloModule = (() => {
           },
           borderColor: (ctxD) => {
             const v = min + width * (ctxD.dataIndex + 0.5);
-            return v < PORTFOLIO_VALUE ? '#d95926' : '#199e70';
+            return v < PORTFOLIO_VALUE ? '#b15013' : '#007684';
           },
           borderWidth: 1,
           borderRadius: 2,
@@ -236,11 +236,11 @@ const MonteCarloModule = (() => {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#0d1119',
+            backgroundColor: '#ffffff',
             borderColor: '#1f2937',
             borderWidth: 1,
-            titleColor: '#e6edf7',
-            bodyColor: '#9fb0c3',
+            titleColor: '#192e30',
+            bodyColor: '#425557',
             callbacks: {
               title: (items) => `≈ ${items[0].label}`,
               label: (item) => `${item.raw} simulations`,
@@ -249,14 +249,14 @@ const MonteCarloModule = (() => {
         },
         scales: {
           x: {
-            ticks: { color: '#6b7a8f', maxTicksLimit: 8, font: { size: 10 } },
+            ticks: { color: '#556568', maxTicksLimit: 8, font: { size: 12 } },
             grid: { display: false },
-            title: { display: true, text: 'Ending portfolio value', color: '#6b7a8f', font: { size: 11 } },
+            title: { display: true, text: 'Ending portfolio value', color: '#556568', font: { size: 12 } },
           },
           y: {
-            ticks: { color: '#6b7a8f', font: { size: 10 } },
-            grid: { color: 'rgba(255,255,255,0.06)' },
-            title: { display: true, text: 'Simulations', color: '#6b7a8f', font: { size: 11 } },
+            ticks: { color: '#556568', font: { size: 12 } },
+            grid: { color: 'rgba(39,64,59,0.06)' },
+            title: { display: true, text: 'Simulations', color: '#556568', font: { size: 12 } },
           },
         },
       },

@@ -107,8 +107,8 @@ const VarModule = (() => {
     };
 
     const markers = [
-      { x: nearestBinLabel(dailyHistVarReturn), color: '#d95926', label: `Historical VaR ${Math.round(confidence * 100)}%`, dash: [], align: 'left', offset: 0 },
-      { x: nearestBinLabel(dailyParamVarReturn), color: '#199e70', label: `Parametric VaR ${Math.round(confidence * 100)}%`, dash: [6, 4], align: 'left', offset: 16 },
+      { x: nearestBinLabel(dailyHistVarReturn), color: '#b15013', label: `Historical VaR ${Math.round(confidence * 100)}%`, dash: [], align: 'left', offset: 0 },
+      { x: nearestBinLabel(dailyParamVarReturn), color: '#007684', label: `Parametric VaR ${Math.round(confidence * 100)}%`, dash: [6, 4], align: 'left', offset: 16 },
     ];
 
     const cfg = {
@@ -120,7 +120,7 @@ const VarModule = (() => {
           data: counts,
           backgroundColor: labels.map((l) =>
             l < 0 ? 'rgba(217, 89, 38, 0.55)' : 'rgba(57, 135, 229, 0.55)'),
-          borderColor: labels.map((l) => (l < 0 ? '#d95926' : '#3987e5')),
+          borderColor: labels.map((l) => (l < 0 ? '#b15013' : '#225db4')),
           borderWidth: 1,
           borderRadius: 2,
           categoryPercentage: 1.0,
@@ -135,11 +135,11 @@ const VarModule = (() => {
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#0d1119',
+            backgroundColor: '#ffffff',
             borderColor: '#1f2937',
             borderWidth: 1,
-            titleColor: '#e6edf7',
-            bodyColor: '#9fb0c3',
+            titleColor: '#192e30',
+            bodyColor: '#425557',
             callbacks: {
               title: (items) => `Daily return ≈ ${items[0].label}`,
               label: (item) => `Occurrences: ${item.raw}`,
@@ -150,14 +150,14 @@ const VarModule = (() => {
         scales: {
           x: {
             offset: true,
-            ticks: { color: '#6b7a8f', maxTicksLimit: 10, font: { size: 10 } },
-            grid: { color: 'rgba(255,255,255,0.04)' },
-            title: { display: true, text: 'Daily portfolio return', color: '#6b7a8f', font: { size: 11 } },
+            ticks: { color: '#556568', maxTicksLimit: 10, font: { size: 12 } },
+            grid: { color: 'rgba(39,64,59,0.04)' },
+            title: { display: true, text: 'Daily portfolio return', color: '#556568', font: { size: 12 } },
           },
           y: {
-            ticks: { color: '#6b7a8f', font: { size: 10 } },
-            grid: { color: 'rgba(255,255,255,0.06)' },
-            title: { display: true, text: 'Trading days', color: '#6b7a8f', font: { size: 11 } },
+            ticks: { color: '#556568', font: { size: 12 } },
+            grid: { color: 'rgba(39,64,59,0.06)' },
+            title: { display: true, text: 'Trading days', color: '#556568', font: { size: 12 } },
           },
         },
       },

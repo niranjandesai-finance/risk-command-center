@@ -1,27 +1,22 @@
-/* ---------------------------------------------------------------------
- * style.css — dark finance-terminal theme.
- * Data-encoding colors (chart series) live in the JS chart configs and
- * come from the validated categorical/status palette; the neon cyan/
- * magenta used here is UI chrome only, never used to encode data.
- * ------------------------------------------------------------------- */
+/* Screen components. Shared typography and navigation are in workspace.css. */
 
 :root {
-  color-scheme: dark;
-  --page-bg: #05070b;
-  --surface-1: #0b0e15;
-  --surface-2: #0f131c;
-  --surface-3: #131826;
-  --border: rgba(0, 240, 255, 0.14);
-  --border-soft: rgba(255, 255, 255, 0.08);
-  --text-primary: #e6edf7;
-  --text-secondary: #9fb0c3;
-  --text-muted: #6b7a8f;
-  --accent-cyan: #00f0ff;
-  --accent-magenta: #ff2ec4;
-  --accent-amber: #ffb020;
-  --up: #0ca30c;
-  --down: #e34948;
-  --focus-ring: rgba(0, 240, 255, 0.55);
+  color-scheme: light;
+  --page-bg: #f6f6f1;
+  --surface-1: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #eff3f0;
+  --border: rgba(32,76,67, 0.14);
+  --border-soft: rgba(39,64,59,0.08);
+  --text-primary: #192e30;
+  --text-secondary: #425557;
+  --text-muted: #556568;
+  --accent-cyan: #204c43;
+  --accent-magenta: #884634;
+  --accent-amber: #874900;
+  --up: #00653a;
+  --down: #ae253a;
+  --focus-ring: rgba(32,76,67, 0.55);
   --font: -apple-system, "Segoe UI", system-ui, sans-serif;
   --mono: "SFMono-Regular", "Consolas", "Cascadia Mono", "Liberation Mono", monospace;
 }
@@ -39,14 +34,14 @@ html, body {
 
 body {
   background-image:
-    radial-gradient(circle at 15% 0%, rgba(0, 240, 255, 0.06), transparent 45%),
-    radial-gradient(circle at 85% 10%, rgba(255, 46, 196, 0.05), transparent 40%);
+    radial-gradient(circle at 15% 0%, rgba(32,76,67, 0.06), transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(151,77,50, 0.05), transparent 40%);
   background-attachment: fixed;
 }
 
 a { color: var(--accent-cyan); }
 
-::selection { background: rgba(0, 240, 255, 0.25); }
+::selection { background: rgba(32,76,67, 0.25); }
 
 .skip-link {
   position: absolute;
@@ -76,7 +71,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   gap: 16px;
   padding: 14px 24px;
   border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(0, 240, 255, 0.05), transparent);
+  background: linear-gradient(180deg, rgba(32,76,67, 0.05), transparent);
   flex-wrap: wrap;
 }
 
@@ -91,7 +86,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   height: 10px;
   border-radius: 50%;
   background: var(--accent-cyan);
-  box-shadow: 0 0 8px 2px rgba(0, 240, 255, 0.7);
+
   animation: pulse 2.4s ease-in-out infinite;
 }
 
@@ -110,7 +105,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 
 .brand .sub {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
@@ -126,7 +121,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 
 .market-clock .live-badge {
-  font-size: 10px;
+  font-size: 12px;
   padding: 2px 6px;
   border: 1px solid var(--up);
   color: var(--up);
@@ -149,7 +144,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 
 .kpi-tile .kpi-label {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-muted);
@@ -196,7 +191,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .tab-btn.active {
   color: var(--accent-cyan);
   border-bottom-color: var(--accent-cyan);
-  text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+
 }
 
 .tab-panel { display: none; padding: 20px 24px 40px; }
@@ -224,7 +219,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .card + .card { margin-top: 16px; }
 
 .card-title {
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--accent-cyan);
@@ -238,7 +233,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   width: 6px;
   height: 6px;
   background: var(--accent-cyan);
-  box-shadow: 0 0 6px 1px var(--accent-cyan);
+
   border-radius: 1px;
 }
 
@@ -256,7 +251,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .control-label {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-secondary);
   margin-bottom: 8px;
   letter-spacing: 0.02em;
@@ -284,7 +279,7 @@ input[type="range"]::-webkit-slider-thumb {
   border-radius: 50%;
   background: var(--surface-1);
   border: 2px solid var(--accent-cyan);
-  box-shadow: 0 0 8px 1px rgba(0, 240, 255, 0.6);
+
   cursor: pointer;
   margin-top: -6px;
 }
@@ -295,7 +290,7 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   background: var(--surface-1);
   border: 2px solid var(--accent-cyan);
-  box-shadow: 0 0 8px 1px rgba(0, 240, 255, 0.6);
+
   cursor: pointer;
 }
 
@@ -308,7 +303,7 @@ input[type="range"]::-moz-range-track {
 .range-scale {
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--text-muted);
   margin-top: 4px;
 }
@@ -321,7 +316,7 @@ input[type="range"]::-moz-range-track {
   color: var(--text-secondary);
   padding: 8px 12px;
   border-radius: 5px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -333,7 +328,7 @@ input[type="range"]::-moz-range-track {
 }
 
 .btn.primary {
-  background: rgba(0, 240, 255, 0.1);
+  background: rgba(32,76,67, 0.1);
   border-color: var(--accent-cyan);
   color: var(--accent-cyan);
 }
@@ -375,12 +370,12 @@ input[type="range"]::-moz-range-track {
   flex-shrink: 0;
   background: var(--text-muted);
 }
-.live-dot.live { background: var(--up); box-shadow: 0 0 6px 1px rgba(12, 163, 12, 0.7); }
+.live-dot.live { background: var(--up);  }
 .live-dot.error { background: var(--down); }
 .live-dot.loading { background: var(--accent-amber); animation: pulse 1.2s ease-in-out infinite; }
 
 .live-price-badge {
-  font-size: 9px;
+  font-size: 12px;
   padding: 1px 5px;
   border-radius: 3px;
   margin-left: 6px;
@@ -392,7 +387,7 @@ input[type="range"]::-moz-range-track {
 
 .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .preset-btn {
-  font-size: 10px;
+  font-size: 12px;
   padding: 5px 9px;
   background: var(--surface-3);
   border: 1px solid var(--border-soft);
@@ -419,7 +414,7 @@ input[type="range"]::-moz-range-track {
 }
 
 .stat-box .stat-label {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--text-muted);
   letter-spacing: 0.06em;
@@ -435,14 +430,14 @@ input[type="range"]::-moz-range-track {
 }
 
 .stat-box .stat-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-secondary);
   margin-top: 2px;
   font-family: var(--mono);
 }
 
-.stat-box.method-hist { border-left: 3px solid #d95926; }
-.stat-box.method-param { border-left: 3px solid #199e70; }
+.stat-box.method-hist { border-left: 3px solid #b15013; }
+.stat-box.method-param { border-left: 3px solid #007684; }
 .stat-box.method-es { border-left: 3px solid var(--accent-magenta); }
 
 .chart-wrap { position: relative; height: 340px; }
@@ -455,7 +450,7 @@ input[type="range"]::-moz-range-track {
 
 .severity-badge {
   display: inline-block;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   padding: 4px 10px;
   border: 1px solid;
@@ -464,7 +459,7 @@ input[type="range"]::-moz-range-track {
 }
 
 .legend-note {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-muted);
   margin-top: 8px;
   line-height: 1.5;
@@ -478,13 +473,13 @@ input[type="range"]::-moz-range-track {
   margin-right: 6px;
   vertical-align: middle;
 }
-.method-tag.hist { background: #d95926; }
-.method-tag.param { background: #199e70; }
+.method-tag.hist { background: #b15013; }
+.method-tag.param { background: #007684; }
 
 table.data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--mono);
 }
 table.data-table th, table.data-table td {
@@ -497,7 +492,7 @@ table.data-table th:first-child, table.data-table td:first-child { text-align: l
 table.data-table th {
   color: var(--text-muted);
   text-transform: uppercase;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   font-weight: 600;
 }
@@ -505,7 +500,7 @@ table.data-table th {
 .footer-note {
   padding: 18px 24px 32px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   border-top: 1px solid var(--border-soft);
   margin-top: 12px;

@@ -50,10 +50,10 @@ const StressModule = (() => {
   // Fixed status palette (good/warning/serious/critical) — matches palette.md, mode-invariant.
   function severityLabel(impactPct) {
     const a = Math.abs(impactPct);
-    if (a < 0.03) return { text: 'LOW', color: '#0ca30c' };
-    if (a < 0.10) return { text: 'MODERATE', color: '#fab219' };
-    if (a < 0.20) return { text: 'SEVERE', color: '#ec835a' };
-    return { text: 'EXTREME', color: '#d03b3b' };
+    if (a < 0.03) return { text: 'LOW', color: '#00653a' };
+    if (a < 0.10) return { text: 'MODERATE', color: '#844a00' };
+    if (a < 0.20) return { text: 'SEVERE', color: '#9c3e0e' };
+    return { text: 'EXTREME', color: '#ae253a' };
   }
 
   function render(params) {
@@ -73,9 +73,9 @@ const StressModule = (() => {
     badge.style.borderColor = sev.color;
 
     const impactEl = document.getElementById('stress-impact-dollar');
-    impactEl.style.color = result.impactDollar < 0 ? '#e34948' : '#0ca30c';
+    impactEl.style.color = result.impactDollar < 0 ? '#ae253a' : '#00653a';
     const impactPctEl = document.getElementById('stress-impact-pct');
-    impactPctEl.style.color = result.impactDollar < 0 ? '#e34948' : '#0ca30c';
+    impactPctEl.style.color = result.impactDollar < 0 ? '#ae253a' : '#00653a';
 
     const ctx = document.getElementById('stressChart').getContext('2d');
     const labels = result.perAsset.map((a) => a.ticker);
@@ -92,7 +92,7 @@ const StressModule = (() => {
             label: 'Baseline',
             data: baseData,
             backgroundColor: 'rgba(57, 135, 229, 0.55)',
-            borderColor: '#3987e5',
+            borderColor: '#225db4',
             borderWidth: 1,
             borderRadius: 3,
           },
@@ -100,7 +100,7 @@ const StressModule = (() => {
             label: 'Stressed',
             data: stressedData,
             backgroundColor: result.perAsset.map((a) => a.totalReturn < 0 ? 'rgba(217, 89, 38, 0.55)' : 'rgba(25, 158, 112, 0.5)'),
-            borderColor: result.perAsset.map((a) => a.totalReturn < 0 ? '#d95926' : '#199e70'),
+            borderColor: result.perAsset.map((a) => a.totalReturn < 0 ? '#b15013' : '#007684'),
             borderWidth: 1,
             borderRadius: 3,
           },
@@ -111,13 +111,13 @@ const StressModule = (() => {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { labels: { color: '#9fb0c3', font: { size: 11 } } },
+          legend: { labels: { color: '#425557', font: { size: 12 } } },
           tooltip: {
-            backgroundColor: '#0d1119',
+            backgroundColor: '#ffffff',
             borderColor: '#1f2937',
             borderWidth: 1,
-            titleColor: '#e6edf7',
-            bodyColor: '#9fb0c3',
+            titleColor: '#192e30',
+            bodyColor: '#425557',
             callbacks: {
               label: (item) => `${item.dataset.label}: ${fmtINR(item.raw)}`,
             },
@@ -125,13 +125,13 @@ const StressModule = (() => {
         },
         scales: {
           x: {
-            ticks: { color: '#6b7a8f', font: { size: 10 } },
+            ticks: { color: '#556568', font: { size: 12 } },
             grid: { display: false },
           },
           y: {
-            ticks: { color: '#6b7a8f', font: { size: 10 }, callback: (v) => '₹' + fmtCompactINR(v) },
-            grid: { color: 'rgba(255,255,255,0.06)' },
-            title: { display: true, text: 'Position value', color: '#6b7a8f', font: { size: 11 } },
+            ticks: { color: '#556568', font: { size: 12 }, callback: (v) => '₹' + fmtCompactINR(v) },
+            grid: { color: 'rgba(39,64,59,0.06)' },
+            title: { display: true, text: 'Position value', color: '#556568', font: { size: 12 } },
           },
         },
       },
